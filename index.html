@@ -3,113 +3,136 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Muriel Doduc — The Human Growth Strategist | Coaching, Consulting, Mentoring, Training</title>
-  <meta name="description" content="Muriel Doduc — The Human Growth Strategist. Coaching, Consulting, Mentoring et Training pour les particuliers, les entreprises et les grandes écoles.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <title>Muriel Doduc — The Human Growth Strategist</title>
   <style>
-    :root {
-      --bg: #faf8f5;
-      --surface: #ffffff;
-      --surface-alt: #f2ede6;
-      --ink: #1a2421;
-      --ink-muted: #4b5753;
-      --accent: #1f4e43;
-      --accent-hover: #163931;
-      --gold: #a67c46;
-      --border: #e3dcd2;
-      --radius: 14px;
-      --max-w: 1120px;
-    }
+    body{margin:0;font-family:system-ui,-apple-system,sans-serif;color:#1a2421;background:#faf8f5;line-height:1.6}
+    .wrap{max-width:980px;margin:0 auto;padding:0 20px}
+    header{background:#fff;border-bottom:1px solid #e3dcd2;padding:16px 0;position:sticky;top:0}
+    .nav{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+    nav a{margin-left:14px;text-decoration:none;color:#1a2421;font-size:13px;font-weight:600}
+    section{padding:56px 0;border-bottom:1px solid #e3dcd2}
+    .hero{display:grid;grid-template-columns:1.3fr .7fr;gap:32px;align-items:center}
+    .hero img{width:100%;border-radius:12px;object-fit:cover}
+    .btn{display:inline-block;background:#1f4e43;color:#fff;padding:12px 20px;border-radius:999px;text-decoration:none;font-weight:600;margin-top:12px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-top:20px}
+    .box{background:#fff;border:1px solid #e3dcd2;border-radius:12px;padding:20px}
+    .tag{color:#a67c46;font-size:12px;font-weight:700;letter-spacing:.12em;display:block;margin-bottom:6px}
+    h1,h2,h3,h4{color:#1f4e43;margin-top:0}
+    footer{padding:28px 0;text-align:center;font-size:14px;color:#4b5753}
+    @media(max-width:760px){.hero{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <div><strong>MURIEL DODUC</strong> · <small>FREELANCE</small></div>
+    <nav>
+      <a href="#accueil">ACCUEIL</a>
+      <a href="#profil">MON PROFIL</a>
+      <a href="#offre">MON OFFRE</a>
+      <a href="#enjeux">VOS ENJEUX</a>
+      <a href="#approche">MON APPROCHE</a>
+      <a href="#contact">CONTACT</a>
+    </nav>
+  </div>
+</header>
 
-    *, *::before, *::after {
-      box-sizing: border-box;
-    }
+<main class="wrap">
+  <section id="accueil" class="hero">
+    <div>
+      <span class="tag">THE HUMAN GROWTH STRATEGIST</span>
+      <h1>Osez évoluer.<br>Libérez votre potentiel.</h1>
+      <p>J'accompagne les particuliers, les entreprises et les grandes écoles pour transformer les défis en opportunités de croissance, d'action et de performance durable.</p>
+      <p><strong>Coaching | Consulting | Mentoring | Training</strong></p>
+      <a class="btn" href="#contact">Réserver mon appel découverte gratuit →</a>
+    </div>
+    <div class="box">
+      <img src="1764080915606.jpg" alt="Muriel Doduc">
+      <p class="tag" style="margin-top:12px">MON CONTACT</p>
+      <p><strong>Muriel Doduc</strong><br>
+      <a href="tel:+33631541401">06 31 54 14 01</a><br>
+      <a href="mailto:muriel.doduc@gmail.com">muriel.doduc@gmail.com</a><br>
+      <a href="https://www.linkedin.com/in/murieldoduc">linkedin.com/in/murieldoduc</a></p>
+    </div>
+  </section>
 
-    html {
-      scroll-behavior: smooth;
-    }
+  <section id="profil">
+    <span class="tag">01 — MON PROFIL</span>
+    <h2>L'humain au cœur de la transformation.</h2>
+    <p>Forte de plus de 20 ans d'expérience internationale chez BNP Paribas à Paris et Bloomberg à New York, j'associe vision stratégique, intelligence relationnelle et intelligence interculturelle.</p>
+    <div class="grid">
+      <div class="box"><h3>20+</h3><p>années d'expérience internationale (BNP Paribas, Paris / Bloomberg, New York)</p></div>
+      <div class="box"><h3>MBA</h3><p>Pace University, Lubin School of Business, New York (2000)</p></div>
+      <div class="box"><h3>Certifications</h3><p>Coaching, PNL, Wellness Coaching &amp; DISC.</p></div>
+    </div>
+    <p style="margin-top:20px"><strong>Ma conviction :</strong> le potentiel humain, moteur de transformation et de performance durable.</p>
+  </section>
 
-    body {
-      margin: 0;
-      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-      color: var(--ink);
-      background-color: var(--bg);
-      line-height: 1.65;
-      -webkit-font-smoothing: antialiased;
-    }
+  <section id="offre">
+    <span class="tag">02 — MON OFFRE</span>
+    <h2>Oser. Grandir. Prendre son envol.</h2>
+    <p>Un accompagnement sur mesure, adapté à vos enjeux, à votre environnement et à vos ambitions.</p>
+    <h3>Mes publics</h3>
+    <div class="grid">
+      <div class="box"><h4>Particuliers</h4><p>Confiance en soi, épanouissement personnel, gestion du stress et évolution professionnelle.</p></div>
+      <div class="box"><h4>Entreprises</h4><p>Leadership, transformation, coopération, performance individuelle et collective.</p></div>
+      <div class="box"><h4>Grandes écoles</h4><p>Développement des compétences, préparation à la vie professionnelle et ouverture interculturelle.</p></div>
+    </div>
+  </section>
 
-    img {
-      max-width: 100%;
-      display: block;
-    }
+  <section id="enjeux">
+    <span class="tag">03 — VOS ENJEUX</span>
+    <h2>Du potentiel à l'action.</h2>
+    <p>Cinq domaines pour faire émerger de nouvelles perspectives et construire des solutions concrètes.</p>
+    <p><strong>Vos enjeux vers vos réussites de demain.</strong></p>
+    <div class="grid">
+      <div class="box">
+        <h3>Confiance en soi &amp; gestion du stress</h3>
+        <p>Mobiliser ses ressources, dépasser ses freins et aborder le défi avec sérénité.</p>
+        <p><span class="tag">MON APPROCHE</span>Coaching, PNL, identification des croyances limitantes et techniques de relaxation.</p>
+      </div>
+      <div class="box">
+        <h3>Multiculturalité &amp; intelligence interculturelle</h3>
+        <p>Comprendre les différences, ajuster sa communication et renforcer la coopération.</p>
+        <p><span class="tag">MON APPROCHE</span>Diagnostic culturel, mises en situation et outils de coopération adaptés aux contextes interculturels.</p>
+      </div>
+      <div class="box">
+        <h3>Transition &amp; évolution de carrière</h3>
+        <p>Clarifier ses aspirations, identifier ses talents et donner du nouvel élan à son parcours.</p>
+        <p><span class="tag">MON APPROCHE</span>Exploration des motivations, cartographie des compétences et plan d'action personnalisé.</p>
+      </div>
+      <div class="box">
+        <h3>Performance individuelle &amp; collective</h3>
+        <p>Révéler les potentiels, fluidifier les relations et renforcer l'engagement collectif.</p>
+        <p><span class="tag">MON APPROCHE</span>DISC, diagnostic motivationnel, intelligence collective et outils de co-création.</p>
+      </div>
+      <div class="box">
+        <h3>Intelligence artificielle &amp; pratiques professionnelles</h3>
+        <p>Intégrer l'IA, en mode pertinent pour gagner en efficacité et créer de nouvelles pratiques.</p>
+        <p><span class="tag">MON APPROCHE</span>Cas d'usage concrets, expérimentation guidée et adoption responsable.</p>
+      </div>
+    </div>
+  </section>
 
-    a {
-      color: inherit;
-    }
+  <section id="approche">
+    <span class="tag">04 — MON APPROCHE</span>
+    <h2>Une approche globale. Un accompagnement sur mesure.</h2>
+    <p>Coaching, Consulting, Mentoring, Training : je mobilise les méthodes les plus adaptées à votre situation pour transformer la réflexion en action et faire émerger des résultats concrets.</p>
+    <div id="contact" class="box" style="margin-top:24px">
+      <h3>Chaque évolution commence par un échange.</h3>
+      <p>Prenez un temps pour parler de vos enjeux, clarifier vos priorités et identifier ensemble les pistes d'accompagnement possibles.</p>
+      <a class="btn" href="mailto:muriel.doduc@gmail.com?subject=Demande%20d'appel%20d%C3%A9couverte%20gratuit">Je réserve mon appel découverte gratuit →</a>
+      <p><small>Un échange offert et sans engagement.</small></p>
+      <p class="tag" style="margin-top:16px">MON CONTACT</p>
+      <p><strong>Muriel Doduc</strong> · <a href="tel:+33631541401">06 31 54 14 01</a> · <a href="mailto:muriel.doduc@gmail.com">muriel.doduc@gmail.com</a> · <a href="https://www.linkedin.com/in/murieldoduc">linkedin.com/in/murieldoduc</a></p>
+    </div>
+  </section>
+</main>
 
-    :focus-visible {
-      outline: 3px solid var(--gold);
-      outline-offset: 3px;
-    }
-
-    .skip-link {
-      position: absolute;
-      left: -9999px;
-      top: 0;
-      background: var(--accent);
-      color: #fff;
-      padding: 0.75rem 1.25rem;
-      z-index: 100;
-      font-weight: 600;
-      text-decoration: none;
-    }
-
-    .skip-link:focus {
-      left: 1rem;
-      top: 1rem;
-    }
-
-    .container {
-      width: 100%;
-      max-width: var(--max-w);
-      margin: 0 auto;
-      padding: 0 1.5rem;
-    }
-
-    /* Header & Navigation */
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      background: rgba(250, 248, 245, 0.94);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .nav-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-      padding: 1rem 0;
-      flex-wrap: wrap;
-    }
-
-    .brand {
-      text-decoration: none;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .brand-name {
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      font-size: 1.05rem;
-      color: var(--accent);
-    }
-
-    .brand-tag {
-      font-size: 0.72rem;
-      letter-spacing:
+<footer>
+  <div class="wrap">
+    Muriel Doduc — THE HUMAN GROWTH STRATEGIST · 06 31 54 14 01 · muriel.doduc@gmail.com · linkedin.com/in/murieldoduc · Coaching | Consulting | Mentoring | Training
+  </div>
+</footer>
+</body>
+</html>
