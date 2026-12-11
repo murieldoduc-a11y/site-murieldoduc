@@ -1,574 +1,107 @@
-<!doctype html>
-<html lang="fr">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Muriel Doduc — The Human Growth Strategist | Coaching, Consulting, Mentoring, Training</title>
-  <meta name="description" content="Muriel Doduc — The Human Growth Strategist. Coaching, Consulting, Mentoring et Training pour particuliers, entreprises et grandes écoles.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --bg: #faf8f5;
-      --surface: #ffffff;
-      --surface-alt: #f2ede6;
-      --ink: #1a2421;
-      --ink-muted: #4b5753;
-      --accent: #1f4e43;
-      --accent-hover: #163931;
-      --gold: #a67c46;
-      --border: #e3dcd2;
-      --radius: 14px;
-      --max-w: 1120px;
-    }
-
-    *, *::before, *::after {
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      margin: 0;
-      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-      color: var(--ink);
-      background-color: var(--bg);
-      line-height: 1.65;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    img {
-      max-width: 100%;
-      display: block;
-    }
-
-    a {
-      color: inherit;
-    }
-
-    :focus-visible {
-      outline: 3px solid var(--gold);
-      outline-offset: 3px;
-    }
-
-    .skip-link {
-      position: absolute;
-      left: -9999px;
-      top: 0;
-      background: var(--accent);
-      color: #fff;
-      padding: 0.75rem 1.25rem;
-      z-index: 100;
-      font-weight: 600;
-      text-decoration: none;
-    }
-
-    .skip-link:focus {
-      left: 1rem;
-      top: 1rem;
-    }
-
-    .container {
-      width: 100%;
-      max-width: var(--max-w);
-      margin: 0 auto;
-      padding: 0 1.5rem;
-    }
-
-    /* Header & Navigation */
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      background: rgba(250, 248, 245, 0.94);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .nav-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-      padding: 1rem 0;
-      flex-wrap: wrap;
-    }
-
-    .brand {
-      text-decoration: none;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .brand-name {
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      font-size: 1.05rem;
-      color: var(--accent);
-    }
-
-    .brand-tag {
-      font-size: 0.72rem;
-      letter-spacing: 0.16em;
-      color: var(--gold);
-      font-weight: 600;
-    }
-
-    nav ul {
-      list-style: none;
-      margin: 0;
-      padding: 0;
-      display: flex;
-      gap: 1.5rem;
-      flex-wrap: wrap;
-    }
-
-    nav a {
-      text-decoration: none;
-      font-size: 0.82rem;
-      font-weight: 600;
-      letter-spacing: 0.08em;
-      color: var(--ink);
-      padding: 0.35rem 0;
-      border-bottom: 2px solid transparent;
-      transition: border-color 0.2s, color 0.2s;
-    }
-
-    nav a:hover {
-      color: var(--accent);
-      border-bottom-color: var(--gold);
-    }
-
-    /* Hero */
-    .hero {
-      padding: 4.5rem 0 4rem;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1.25fr 0.75fr;
-      gap: 3rem;
-      align-items: center;
-    }
-
-    .eyebrow {
-      display: inline-block;
-      font-size: 0.78rem;
-      font-weight: 700;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: var(--gold);
-      margin-bottom: 0.9rem;
-    }
-
-    h1 {
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: clamp(2.5rem, 5vw, 3.8rem);
-      line-height: 1.1;
-      margin: 0 0 1.25rem;
-      color: var(--accent);
-    }
-
-    .hero-lead {
-      font-size: 1.08rem;
-      color: var(--ink-muted);
-      margin: 0 0 1.5rem;
-      max-width: 60ch;
-    }
-
-    .pillars {
-      display: inline-block;
-      font-size: 0.85rem;
-      font-weight: 600;
-      letter-spacing: 0.06em;
-      color: var(--accent);
-      background: var(--surface-alt);
-      padding: 0.55rem 1rem;
-      border-radius: 999px;
-      margin-bottom: 2rem;
-    }
-
-    .btn {
-      display: inline-block;
-      background: var(--accent);
-      color: #ffffff;
-      text-decoration: none;
-      font-weight: 600;
-      font-size: 0.95rem;
-      padding: 0.95rem 1.65rem;
-      border-radius: 999px;
-      transition: background-color 0.2s, transform 0.2s;
-    }
-
-    .btn:hover {
-      background: var(--accent-hover);
-      transform: translateY(-1px);
-    }
-
-    .hero-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 1.25rem;
-      box-shadow: 0 12px 30px rgba(26, 36, 33, 0.06);
-    }
-
-    .hero-card img {
-      width: 100%;
-      aspect-ratio: 4 / 5;
-      object-fit: cover;
-      border-radius: calc(var(--radius) - 4px);
-      margin-bottom: 1rem;
-    }
-
-    .hero-contact-title {
-      font-size: 0.75rem;
-      font-weight: 700;
-      letter-spacing: 0.14em;
-      color: var(--gold);
-      margin: 0 0 0.5rem;
-    }
-
-    .hero-contact-list {
-      list-style: none;
-      margin: 0;
-      padding: 0;
-      font-size: 0.9rem;
-      display: grid;
-      gap: 0.35rem;
-    }
-
-    .hero-contact-list a {
-      text-decoration: none;
-      color: var(--accent);
-      font-weight: 500;
-    }
-
-    .hero-contact-list a:hover {
-      text-decoration: underline;
-    }
-
-    /* Sections */
-    section {
-      padding: 4.5rem 0;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .section-alt {
-      background: var(--surface-alt);
-    }
-
-    .section-num {
-      font-size: 0.8rem;
-      font-weight: 700;
-      letter-spacing: 0.16em;
-      color: var(--gold);
-      display: block;
-      margin-bottom: 0.5rem;
-    }
-
-    h2 {
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: clamp(2rem, 3.6vw, 2.75rem);
-      line-height: 1.15;
-      margin: 0 0 1rem;
-      color: var(--accent);
-    }
-
-    .section-intro {
-      font-size: 1.05rem;
-      color: var(--ink-muted);
-      max-width: 65ch;
-      margin: 0 0 2.5rem;
-    }
-
-    /* Stats / Profil */
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 1.5rem;
-      margin-bottom: 2rem;
-    }
-
-    .stat-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 1.75rem;
-    }
-
-    .stat-value {
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: 2.2rem;
-      font-weight: 700;
-      color: var(--accent);
-      line-height: 1.1;
-      margin-bottom: 0.5rem;
-    }
-
-    .stat-desc {
-      margin: 0;
-      font-size: 0.95rem;
-      color: var(--ink-muted);
-    }
-
-    .conviction {
-      background: var(--accent);
-      color: #ffffff;
-      padding: 1.5rem 2rem;
-      border-radius: var(--radius);
-      font-size: 1.05rem;
-      margin: 0;
-    }
-
-    /* Offre */
-    h3.sub-heading {
-      font-size: 0.85rem;
-      text-transform: uppercase;
-      letter-spacing: 0.14em;
-      color: var(--gold);
-      margin: 0 0 1.25rem;
-    }
-
-    .cards-3 {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 1.5rem;
-    }
-
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 1.75rem;
-    }
-
-    .card h4 {
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: 1.5rem;
-      margin: 0 0 0.65rem;
-      color: var(--accent);
-    }
-
-    .card p {
-      margin: 0;
-      color: var(--ink-muted);
-      font-size: 0.95rem;
-    }
-
-    /* Enjeux */
-    .enjeux-subtitle {
-      font-weight: 600;
-      color: var(--accent);
-      margin: -1.5rem 0 2.25rem;
-    }
-
-    .enjeux-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 1.5rem;
-    }
-
-    .enjeu-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 1.75rem;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 1.25rem;
-    }
-
-    .enjeu-card h3 {
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: 1.55rem;
-      margin: 0 0 0.5rem;
-      color: var(--accent);
-    }
-
-    .enjeu-card p {
-      margin: 0;
-      color: var(--ink-muted);
-      font-size: 0.95rem;
-    }
-
-    .approche-box {
-      background: var(--surface-alt);
-      border-left: 3px solid var(--gold);
-      padding: 0.9rem 1.1rem;
-      border-radius: 0 8px 8px 0;
-    }
-
-    .approche-label {
-      display: block;
-      font-size: 0.72rem;
-      font-weight: 700;
-      letter-spacing: 0.14em;
-      color: var(--gold);
-      margin-bottom: 0.25rem;
-    }
-
-    .approche-box p {
-      font-size: 0.9rem;
-      color: var(--ink);
-    }
-
-    /* CTA / Contact */
-    .cta-box {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 2.5rem;
-      margin-top: 2rem;
-      display: grid;
-      grid-template-columns: 1.3fr 0.7fr;
-      gap: 2rem;
-      align-items: center;
-    }
-
-    .cta-box h3 {
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: 1.85rem;
-      margin: 0 0 0.65rem;
-      color: var(--accent);
-    }
-
-    .cta-note {
-      font-size: 0.85rem;
-      color: var(--ink-muted);
-      margin: 0.75rem 0 0;
-    }
-
-    .contact-panel {
-      background: var(--surface-alt);
-      padding: 1.5rem;
-      border-radius: calc(var(--radius) - 4px);
-    }
-
-    .contact-panel h4 {
-      margin: 0 0 0.75rem;
-      font-size: 0.8rem;
-      letter-spacing: 0.14em;
-      color: var(--gold);
-    }
-
-    .contact-panel ul {
-      list-style: none;
-      margin: 0;
-      padding: 0;
-      display: grid;
-      gap: 0.5rem;
-      font-size: 0.95rem;
-    }
-
-    .contact-panel a {
-      color: var(--accent);
-      font-weight: 600;
-      text-decoration: none;
-    }
-
-    .contact-panel a:hover {
-      text-decoration: underline;
-    }
-
-    /* Footer */
-    footer {
-      padding: 2.25rem 0;
-      font-size: 0.85rem;
-      color: var(--ink-muted);
-      text-align: center;
-    }
-
-    footer a {
-      color: var(--accent);
-      text-decoration: none;
-      font-weight: 500;
-    }
-
-    footer a:hover {
-      text-decoration: underline;
-    }
-
-    @media (max-width: 860px) {
-      .hero-grid,
-      .stats-grid,
-      .cards-3,
-      .enjeux-grid,
-      .cta-box {
-        grid-template-columns: 1fr;
-      }
-    }
-  </style>
-</head>
-<body>
-  <a class="skip-link" href="#contenu">Aller au contenu principal</a>
-
-  <header>
-    <div class="container nav-bar">
-      <a class="brand" href="#accueil">
-        <span class="brand-name">MURIEL DODUC</span>
-        <span class="brand-tag">FREELANCE · THE HUMAN GROWTH STRATEGIST</span>
-      </a>
-      <nav aria-label="Navigation principale">
-        <ul>
-          <li><a href="#accueil">ACCUEIL</a></li>
-          <li><a href="#profil">MON PROFIL</a></li>
-          <li><a href="#offre">MON OFFRE</a></li>
-          <li><a href="#approche">MON APPROCHE</a></li>
-          <li><a href="#contact">CONTACT</a></li>
-        </ul>
-      </nav>
-    </div>
-  </header>
-
-  <main id="contenu">
-    <!-- ACCUEIL -->
-    <section id="accueil" class="hero">
-      <div class="container hero-grid">
-        <div>
-          <span class="eyebrow">THE HUMAN GROWTH STRATEGIST</span>
-          <h1>Osez évoluer.<br>Libérez votre potentiel.</h1>
-          <p class="hero-lead">
-            J'accompagne les particuliers, les entreprises et les grandes écoles dans la transformation de leurs défis en opportunités de croissance, d'action et de performance durable.
-          </p>
-          <div>
-            <span class="pillars">Coaching | Consulting | Mentoring | Training</span>
-          </div>
-          <a class="btn" href="#contact">Réserver mon appel découverte gratuit →</a>
-        </div>
-
-        <aside class="hero-card" aria-label="Carte de présentation et contact rapide">
-          <img src="1764080915606.jpg" alt="Portrait de Muriel Doduc, The Human Growth Strategist">
-          <p class="hero-contact-title">MON CONTACT</p>
-          <ul class="hero-contact-list">
-            <li><strong>Muriel Doduc</strong></li>
-            <li><a href="tel:+33631541401">06 31 54 14 01</a></li>
-            <li><a href="mailto:muriel.doduc@gmail.com">muriel.doduc@gmail.com</a></li>
-            <li><a href="https://www.linkedin.com/in/murieldoduc" target="_blank" rel="noopener noreferrer">linkedin.com/in/murieldoduc</a></li>
-          </ul>
-        </aside>
-      </div>
-    </section>
-
-    <!-- 01 — MON PROFIL -->
-    <section id="profil">
-      <div class="container">
-        <span class="section-num">01 — MON PROFIL</span>
-        <h2>L'humain au cœur de la transformation.</h2>
-        <p class="section-intro">
-          Forte de plus de 20 ans d'expérience internationale chez BNP Paribas à Paris et Bloomberg à New York, j'associe vision stratégique, intelligence relationnelle et intelligence interculturelle.
-        </p>
-
-        <div class="stats-grid">
-          <div class="stat-card">
-            <div class="stat-value">20+</div>
-            <p class="stat-desc">années d'expérience internationale (BNP Paribas, Paris / Bloomberg, New York)</p>
-          </div>
-          <div class="stat-card">
-            <div class="stat-value">MBA</div>
-            <p class="stat-desc">Pace University - Lubin School of Business
+MURIEL DODUC
+FREELANCE
+ACCUEIL
+MON PROFIL
+MON OFFRE
+VOS ENJEUX
+MON APPROCHE
+CONTACT
+THE HUMAN GROWTH STRATEGIST
+
+Osez évoluer.
+Libérez votre potentiel.
+J'accompagne les particuliers, les entreprises et les grandes écoles pour transformer les défis en opportunités de croissance, d'action et de performance durable.
+
+Coaching | Consulting | Mentoring | Training
+
+Réserver mon appel découverte gratuit →
+1764080915606.jpg
+MON CONTACT
+06 31 54 14 01
+muriel.doduc@gmail.com
+linkedin.com/in/murieldoduc
+Muriel Doduc
+
+01 — MON PROFIL
+
+L'humain au cœur de la transformation.
+Forte de plus de 20 ans d'expérience internationale chez BNP Paribas à Paris et Bloomberg à New York, j'associe vision stratégique, intelligence relationnelle et intelligence interculturelle.
+
+20+
+années d'expérience internationale (BNP Paribas, Paris / Bloomberg, New York)
+
+MBA
+Pace University, Lubin School of Business, New York (2000)
+
+Certifications
+Coaching, PNL, Wellness Coaching & DISC.
+
+Ma conviction : le potentiel humain, moteur de transformation et de performance durable.
+02 — MON OFFRE
+
+Oser. Grandir. Prendre son envol.
+Un accompagnement sur mesure, adapté à vos enjeux, à votre environnement et à vos ambitions.
+
+Mes publics
+Particuliers
+Confiance en soi, épanouissement personnel, gestion du stress et évolution professionnelle.
+
+Entreprises
+Leadership, transformation, coopération, performance individuelle et collective.
+
+Grandes écoles
+Développement des compétences, préparation à la vie professionnelle et ouverture interculturelle.
+
+03 — VOS ENJEUX
+
+Du potentiel à l'action.
+Cinq domaines pour faire émerger de nouvelles perspectives et construire des solutions concrètes.
+
+Vos enjeux vers vos réussites de demain.
+
+Confiance en soi & gestion du stress
+Mobiliser ses ressources, dépasser ses freins et aborder le défi avec sérénité.
+
+MON APPROCHE
+Coaching, PNL, identification des croyances limitantes et techniques de relaxation.
+
+Multiculturalité & intelligence interculturelle
+Comprendre les différences, ajuster sa communication et renforcer la coopération.
+
+MON APPROCHE
+Diagnostic culturel, mises en situation et outils de coopération adaptés aux contextes interculturels.
+
+Transition & évolution de carrière
+Clarifier ses aspirations, identifier ses talents et donner du nouvel élan à son parcours.
+
+MON APPROCHE
+Exploration des motivations, cartographie des compétences et plan d'action personnalisé.
+
+Performance individuelle & collective
+Révéler les potentiels, fluidifier les relations et renforcer l'engagement collectif.
+
+MON APPROCHE
+DISC, diagnostic motivationnel, intelligence collective et outils de co-création.
+
+Intelligence artificielle & pratiques professionnelles
+Intégrer l'IA, en mode pertinent pour gagner en efficacité et créer de nouvelles pratiques.
+
+MON APPROCHE
+Cas d'usage concrets, expérimentation guidée et adoption responsable.
+
+04 — MON APPROCHE
+
+Une approche globale. Un accompagnement sur mesure.
+
+
+Coaching, Consulting, Mentoring, Training : je mobilise les méthodes les plus adaptées à votre situation pour transformer la réflexion en action et faire émerger des résultats concrets.
+
+Chaque évolution commence par un échange.
+Prenez un temps pour parler de vos enjeux, clarifier vos priorités et identifier ensemble les pistes d'accompagnement possibles.
+
+Je réserve mon appel découverte gratuit →
+Un échange offert et sans engagement.
+
+Muriel Doduc — THE HUMAN GROWTH STRATEGIST · 06 31 54 14 01 · muriel.doduc@gmail.com · linkedin.com/in/murieldoduc ·
+Coaching | Consulting | Mentoring | Training
+
