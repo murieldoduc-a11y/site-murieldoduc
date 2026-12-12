@@ -303,6 +303,8 @@
       font-family: var(--font-serif);
       font-size: 21px;
       font-weight: 600;
+      font-variant-numeric: lining-nums;
+      font-feature-settings: "lnum" 1;
       color: var(--navy);
       margin: 0 0 8px;
     }
@@ -349,7 +351,7 @@
 
     .publics-label {
       font-family: var(--font-serif);
-      font-size: 22px;
+      font-size: 28px;
       font-weight: 500;
       color: var(--navy);
       margin: 0 0 24px;
@@ -617,6 +619,11 @@
       .footer-part { display: block; }
       .footer-part + .footer-sep + .footer-part { margin-top: 6px; }
     }
+
+    @media (max-width: 900px) {
+      .offre-sec h2 { text-align: center; }
+      .offre-sec .h2-part { display: block; }
+    }
   </style>
 </head>
 <body>
@@ -712,7 +719,7 @@
     <section id="offre" class="offre-sec">
       <div class="container">
         <div class="sec-kicker">02 — MON OFFRE</div>
-        <h2>Oser. Grandir. Prendre son envol.</h2>
+        <h2><span class="h2-part">Oser. Grandir.</span> <span class="h2-part">Prendre son envol.</span></h2>
         <p class="offre-lead">
           Un accompagnement sur mesure, adapté à vos enjeux, à votre environnement et à vos ambitions.
         </p>
