@@ -95,6 +95,36 @@
 
     nav a:hover { color: var(--navy); }
 
+    .burger {
+      display: none;
+      width: 44px;
+      height: 44px;
+      padding: 0;
+      background: none;
+      border: 0;
+      cursor: pointer;
+      position: relative;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .burger span {
+      position: absolute;
+      left: 10px;
+      right: 10px;
+      height: 2px;
+      background: var(--navy);
+      border-radius: 2px;
+      transition: transform 0.3s ease, opacity 0.2s ease, top 0.3s ease;
+    }
+
+    .burger span:nth-child(1) { top: 14px; }
+    .burger span:nth-child(2) { top: 21px; }
+    .burger span:nth-child(3) { top: 28px; }
+
+    .burger[aria-expanded="true"] span:nth-child(1) { top: 21px; transform: rotate(45deg); }
+    .burger[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+    .burger[aria-expanded="true"] span:nth-child(3) { top: 21px; transform: rotate(-45deg); }
+
     .hero {
       background: var(--blush);
       padding: 58px 0 68px;
@@ -513,6 +543,50 @@
     }
 
     @media (max-width: 900px) {
+      .nav-bar {
+        min-height: 68px;
+        flex-wrap: nowrap;
+      }
+
+      .container { padding: 0 20px; }
+
+      .burger { display: block; margin-right: -10px; }
+
+      nav {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: var(--white);
+        border-bottom: 1px solid rgba(0,0,0,0.06);
+        box-shadow: 0 12px 24px rgba(29, 54, 87, 0.08);
+        max-height: 0;
+        overflow: hidden;
+        visibility: hidden;
+        transition: max-height 0.35s ease, visibility 0s linear 0.35s;
+      }
+
+      nav.open {
+        max-height: 80vh;
+        visibility: visible;
+        transition: max-height 0.35s ease, visibility 0s;
+      }
+
+      nav ul {
+        flex-direction: column;
+        flex-wrap: nowrap;
+        gap: 0;
+        padding: 8px 20px 16px;
+      }
+
+      nav li + li { border-top: 1px solid #f1e8e5; }
+
+      nav a {
+        display: block;
+        padding: 16px 0;
+        font-size: 12px;
+      }
+
       .hero-grid,
       .profil-grid,
       .profil-cols,
@@ -537,7 +611,12 @@
         <span class="brand-title">MURIEL DODUC</span>
         <span class="brand-sub">FREELANCE</span>
       </a>
-      <nav aria-label="Navigation principale">
+      <button class="burger" id="burger" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="main-nav">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <nav id="main-nav" aria-label="Navigation principale">
         <ul>
           <li><a href="#accueil">ACCUEIL</a></li>
           <li><a href="#profil">MON PROFIL</a></li>
@@ -746,5 +825,42 @@
       Muriel Doduc — THE HUMAN GROWTH STRATEGIST · 06 31 54 14 01 · muriel.doduc@gmail.com · linkedin.com/in/murieldoduc · Coaching | Consulting | Mentoring | Training
     </div>
   </footer>
+  <script>
+    (function () {
+      var burger = document.getElementById('burger');
+      var nav = document.getElementById('main-nav');
+      if (!burger || !nav) return;
+
+      function setMenu(open) {
+        nav.classList.toggle('open', open);
+        burger.setAttribute('aria-expanded', String(open));
+        burger.setAttribute('aria-label', open ? 'Fermer le menu' : 'Ouvrir le menu');
+      }
+
+      burger.addEventListener('click', function () {
+        setMenu(!nav.classList.contains('open'));
+      });
+
+      // Ferme le menu après un clic sur un lien
+      nav.querySelectorAll('a').forEach(function (a) {
+        a.addEventListener('click', function () { setMenu(false); });
+      });
+
+      // Ferme avec Échap
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') setMenu(false);
+      });
+
+      // Ferme si clic en dehors
+      document.addEventListener('click', function (e) {
+        if (!nav.contains(e.target) && !burger.contains(e.target)) setMenu(false);
+      });
+
+      // Réinitialise si on repasse en version desktop
+      window.matchMedia('(min-width: 901px)').addEventListener('change', function () {
+        setMenu(false);
+      });
+    })();
+  </script>
 </body>
 </html>
