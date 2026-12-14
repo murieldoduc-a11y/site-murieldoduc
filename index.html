@@ -558,14 +558,7 @@
       color: var(--rose);
     }
 
-    @media (max-width: 1280px) {
-      .enjeux-grid { grid-template-columns: repeat(2, 1fr); }
-    }
-
-    @media (max-width: 1100px) {
-      nav ul { gap: 18px; }
-      nav a { letter-spacing: 0.14em; }
-    }
+    
 
     @media (max-width: 900px) {
       .nav-bar {
@@ -644,10 +637,81 @@
 
     @media (min-width: 901px) {
       .approche-banner-grid { align-items: start; }
-      .approche-banner p { margin-top: 36px; }
+      .approche-banner p { margin-top: 41px; }
     }
 
     .approche-banner { text-align: center; }
+
+    /* Tirets du pied de page : tiret long sur ordinateur, petit trait sur mobile */
+    .dash-mob { display: none; }
+    @media (max-width: 900px) {
+      .dash-desk { display: none; }
+      .dash-mob { display: inline; }
+    }
+
+    .hero-contact-lines { overflow-wrap: anywhere; }
+
+    /* ===== Version ordinateur : tailles de police agrandies ===== */
+    @media (min-width: 901px) {
+      .brand-title { font-size: 28px; }
+      .brand-sub { font-size: 12px; }
+      nav ul { gap: 24px; }
+      nav a { font-size: 13px; letter-spacing: 0.18em; }
+
+      .hero-kicker { font-size: 15px; }
+      .hero h1 { font-size: 50px; }
+      .hero h1 .ital-rose { font-size: 52px; }
+      .hero-desc { font-size: 20px; max-width: 520px; }
+      .hero-pillars { font-size: 16px; }
+      .btn-navy { font-size: 15px; padding: 15px 26px; }
+      .hero-contact-title { font-size: 15px; }
+      .hero-contact-lines { font-size: 17px; }
+      .hero-sign { font-size: 46px; }
+
+      .sec-kicker { font-size: 16px; }
+      .profil-left h2 { font-size: 44px; }
+      .profil-left p { font-size: 18.5px; }
+      .p-col h3 { font-size: 26px; }
+      .p-col p { font-size: 16.5px; }
+      .conviction-quote { font-size: 26px; }
+
+      .offre-sec h2 { font-size: 46px; }
+      .offre-lead { font-size: 20px; }
+      .publics-label { font-size: 34px; }
+      .offre-card h3 { font-size: 28px; }
+      .offre-card p { font-size: 17.5px; }
+
+      .enjeux-sec h2 { font-size: 46px; }
+      .enjeux-intro { font-size: 19px; }
+      .enjeux-ital { font-size: 30px; }
+      .enjeu-card h3 { font-size: 24px; }
+      .enjeu-card p { font-size: 16.5px; }
+      .enjeu-approche span { font-size: 13px; }
+      .enjeu-approche p { font-size: 16px; }
+
+      .approche-banner h2 { font-size: 34px; }
+      .approche-banner p { font-size: 19px; }
+
+      .cta-section h3 { font-size: 40px; }
+      .cta-section p { font-size: 19px; }
+      .cta-note { font-size: 15.5px; }
+
+      footer { font-size: 15.5px; }
+      .footer-thanks { font-size: 24px; }
+    }
+
+    /* Cartes « Vos enjeux » : 3 + 2 centrées sous 1400 px, 5 en ligne au-delà */
+    @media (min-width: 901px) and (max-width: 1399px) {
+      .enjeux-grid { grid-template-columns: repeat(6, 1fr); }
+      .enjeu-card { grid-column: span 2; }
+      .enjeu-card:nth-child(n+4) { grid-column: span 3; }
+    }
+
+    /* Écrans d'ordinateur étroits : profil sur une colonne */
+    @media (min-width: 901px) and (max-width: 1100px) {
+      .profil-grid { grid-template-columns: 1fr; }
+      .hero-contact-lines { font-size: 15px; }
+    }
   </style>
 </head>
 <body>
@@ -868,7 +932,7 @@
 
   <footer>
     <div class="container">
-      <span class="footer-part">Muriel Doduc — THE HUMAN GROWTH STRATEGIST · 06 31 54 14 01 · muriel.doduc@gmail.com · linkedin.com/in/murieldoduc</span><span class="footer-sep"> · </span><span class="footer-part">Coaching | Consulting | Mentoring | Training</span>
+      <span class="footer-part">Muriel Doduc<span class="dash-desk"> —</span><span class="dash-mob"> -</span> THE HUMAN GROWTH STRATEGIST</span><span class="footer-sep"> · </span><span class="footer-part">06 31 54 14 01 · muriel.doduc@gmail.com · linkedin.com/in/murieldoduc</span><span class="footer-sep"> · </span><span class="footer-part">Coaching | Consulting | Mentoring | Training</span>
       <div class="footer-thanks">Merci de votre visite</div>
     </div>
   </footer>
