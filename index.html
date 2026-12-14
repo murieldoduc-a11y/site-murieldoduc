@@ -24,7 +24,7 @@
     }
 
     *, *::before, *::after { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
+    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
 
     body {
       margin: 0;
@@ -151,7 +151,7 @@
       font-size: 38px;
       line-height: 1.1;
       color: var(--navy);
-      margin: 0 0 18px;
+      margin: 0 0 30px;
     }
 
     .hero h1 .ital-rose {
@@ -162,11 +162,11 @@
     }
 
     .hero-desc {
-      font-size: 17px;
+      font-size: 16px;
       line-height: 1.75;
       color: var(--navy);
       max-width: 440px;
-      margin: 0 0 16px;
+      margin: 0 0 28px;
     }
 
     .hero-pillars {
@@ -443,7 +443,7 @@
       font-weight: 600;
       line-height: 1.2;
       color: var(--navy);
-      margin: 8px 0 8px;
+      margin: 10px 0 16px;
     }
 
     .enjeu-card p {
@@ -641,12 +641,6 @@
 
     .approche-banner { text-align: center; }
 
-    /* Tirets du pied de page : tiret long sur ordinateur, petit trait sur mobile */
-    .dash-mob { display: none; }
-    @media (max-width: 900px) {
-      .dash-desk { display: none; }
-      .dash-mob { display: inline; }
-    }
 
     .hero-contact-lines { overflow-wrap: anywhere; }
 
@@ -656,7 +650,7 @@
 
       .hero h1 { font-size: 44px; }
       .hero h1 .ital-rose { font-size: 46px; }
-      .hero-desc { font-size: 16.5px; max-width: 480px; }
+      .hero-desc { font-size: 15.5px; max-width: 480px; }
       .hero-pillars { font-size: 13.5px; }
       .btn-navy { font-size: 14px; padding: 14px 24px; }
       .hero-contact-lines { font-size: 14.5px; }
@@ -710,6 +704,24 @@
     @media (max-width: 900px) {
       .sep-mob { display: none; }
       .linkedin-line { display: block; }
+    }
+
+    /* Cartes « Vos enjeux » : paragraphes alignés d'une carte à l'autre (ordinateur) */
+    @media (min-width: 901px) {
+      .enjeu-card {
+        display: grid;
+        grid-row: span 4;
+        grid-template-rows: subgrid;
+        row-gap: 0;
+        justify-content: stretch;
+      }
+      .enjeu-card > div:first-child { display: contents; }
+      .enjeu-card .icon-circle { justify-self: start; }
+      .enjeu-approche { margin-top: 18px; }
+    }
+
+    @media (max-width: 900px) {
+      html { scroll-padding-top: 72px; }
     }
   </style>
 </head>
@@ -931,7 +943,7 @@
 
   <footer>
     <div class="container">
-      <span class="footer-part">Muriel Doduc<span class="dash-desk"> —</span><span class="dash-mob"> -</span> THE HUMAN GROWTH STRATEGIST</span><span class="footer-sep"> · </span><span class="footer-part">06 31 54 14 01 · muriel.doduc@gmail.com<span class="sep-mob"> · </span><span class="linkedin-line">linkedin.com/in/murieldoduc</span></span><span class="footer-sep"> · </span><span class="footer-part">Coaching | Consulting | Mentoring | Training</span>
+      <span class="footer-part">Muriel Doduc - THE HUMAN GROWTH STRATEGIST</span><span class="footer-sep"> · </span><span class="footer-part">06 31 54 14 01 · muriel.doduc@gmail.com<span class="sep-mob"> · </span><span class="linkedin-line">linkedin.com/in/murieldoduc</span></span><span class="footer-sep"> · </span><span class="footer-part">Coaching | Consulting | Mentoring | Training</span>
       <div class="footer-thanks">Merci de votre visite</div>
     </div>
   </footer>
@@ -955,6 +967,18 @@
       nav.querySelectorAll('a').forEach(function (a) {
         a.addEventListener('click', function () { setMenu(false); });
       });
+
+      // Sur mobile, « Contact » mène au même endroit qu'« Accueil »
+      var contactLink = nav.querySelector('a[href="#contact"]');
+      if (contactLink) {
+        contactLink.addEventListener('click', function (e) {
+          if (window.matchMedia('(max-width: 900px)').matches) {
+            e.preventDefault();
+            var top = document.getElementById('accueil');
+            if (top) top.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        });
+      }
 
       // Ferme avec Échap
       document.addEventListener('keydown', function (e) {
