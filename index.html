@@ -723,6 +723,12 @@
     @media (max-width: 900px) {
       html { scroll-padding-top: 72px; }
     }
+
+    /* Pied de page (ordinateur) : pas de point avant « Coaching », qui passe à la ligne, centré */
+    @media (min-width: 901px) {
+      .footer-sep-2 { display: none; }
+      .footer-last { display: block; margin-top: 6px; }
+    }
   </style>
 </head>
 <body>
@@ -943,7 +949,7 @@
 
   <footer>
     <div class="container">
-      <span class="footer-part">Muriel Doduc - THE HUMAN GROWTH STRATEGIST</span><span class="footer-sep"> · </span><span class="footer-part">+33 (0)6 31 54 14 01 · muriel.doduc@gmail.com<span class="sep-mob"> · </span><span class="linkedin-line">linkedin.com/in/murieldoduc</span></span><span class="footer-sep"> · </span><span class="footer-part">Coaching | Consulting | Mentoring | Training</span>
+      <span class="footer-part">Muriel Doduc - THE HUMAN GROWTH STRATEGIST</span><span class="footer-sep"> · </span><span class="footer-part">+33 (0)6 31 54 14 01 · muriel.doduc@gmail.com<span class="sep-mob"> · </span><span class="linkedin-line">linkedin.com/in/murieldoduc</span></span><span class="footer-sep footer-sep-2"> · </span><span class="footer-part footer-last">Coaching | Consulting | Mentoring | Training</span>
       <div class="footer-thanks">Merci de votre visite</div>
     </div>
   </footer>
