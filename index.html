@@ -532,7 +532,7 @@
       font-size: 17px;
       color: var(--navy);
       max-width: 640px;
-      margin: 0 auto 22px;
+      margin: 0 auto 38px;
     }
 
     .cta-note {
@@ -640,6 +640,10 @@
     }
 
     .approche-banner { text-align: center; }
+
+    @media (min-width: 901px) {
+      .approche-banner-grid { grid-template-columns: 0.8fr 1.2fr; }
+    }
 
 
     .hero-contact-lines { overflow-wrap: anywhere; }
@@ -974,15 +978,21 @@
         a.addEventListener('click', function () { setMenu(false); });
       });
 
-      // Sur mobile, « Contact » mène au même endroit qu'« Accueil »
+      // Sur mobile, « Contact » montre la photo puis le bloc contact jusqu'à « Muriel Doduc »
       var contactLink = nav.querySelector('a[href="#contact"]');
       if (contactLink) {
         contactLink.addEventListener('click', function (e) {
-          if (window.matchMedia('(max-width: 900px)').matches) {
-            e.preventDefault();
-            var top = document.getElementById('accueil');
-            if (top) top.scrollIntoView({ behavior: 'smooth', block: 'start' });
-          }
+          if (!window.matchMedia('(max-width: 900px)').matches) return;
+          var photo = document.querySelector('.portrait-box');
+          var contact = document.querySelector('.hero-contact');
+          if (!photo || !contact) return;
+          e.preventDefault();
+          var header = document.querySelector('header');
+          var headerH = header ? header.offsetHeight : 72;
+          var photoTop = photo.getBoundingClientRect().top + window.scrollY;
+          var contactBottom = contact.getBoundingClientRect().bottom + window.scrollY;
+          var y = Math.max(photoTop - headerH, contactBottom - window.innerHeight + 16);
+          window.scrollTo({ top: y, behavior: 'smooth' });
         });
       }
 
