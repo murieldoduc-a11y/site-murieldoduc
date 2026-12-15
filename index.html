@@ -773,7 +773,7 @@
       .s-m { display: none; }
       .s-d { display: inline; }
 
-      /* Section 04 : tout le texte à la même taille ; le bloc a la largeur de « Coaching | … | Training » */
+      /* Section 04 : tout le texte à la même taille ; le texte ne dépasse pas la largeur de « Coaching | … | Training » */
       .approche-banner p {
         width: fit-content;
         max-width: 100%;
@@ -789,14 +789,7 @@
       .approche-banner p .approche-text {
         width: 0;
         min-width: 100%;
-        text-align: justify;
-        hyphens: manual;
-      }
-    }
-
-    @supports (text-wrap: balance) {
-      @media (min-width: 901px) {
-        .approche-banner p .approche-text { text-wrap: balance; text-align-last: justify; }
+        text-align: left;
       }
     }
 
