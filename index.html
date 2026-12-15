@@ -761,6 +761,43 @@
       footer .sep-mob { display: none; }
       footer .linkedin-line { display: block; }
     }
+
+    .br-desk { display: none; }
+    .approche-banner p .underlined,
+    .approche-banner p .approche-text { display: block; }
+
+    @media (min-width: 901px) {
+      .br-desk { display: inline; }
+
+      /* Section 04 : le texte épouse la largeur de « Coaching, … Training » (bords gauche et droit alignés) */
+      .approche-banner p { max-width: 680px; margin-left: auto; margin-right: auto; }
+      .approche-banner p .underlined {
+        white-space: nowrap;
+        font-size: clamp(14px, 1.8vw, 26px);
+        letter-spacing: 0.05em;
+        text-align: justify;
+        text-align-last: justify;
+        margin-bottom: 14px;
+      }
+      .approche-banner p .approche-text { text-align: justify; }
+    }
+
+    @supports (text-wrap: balance) {
+      @media (min-width: 901px) {
+        .approche-banner p .approche-text { text-wrap: balance; text-align-last: justify; }
+      }
+    }
+
+    /* Section Contact (ordinateur) : elle remplit l'écran sous l'en-tête, sans voir la bande bleue au-dessus */
+    @media (min-width: 901px) {
+      .cta-section {
+        min-height: calc(100vh - var(--hdr, 83px) - var(--ftr, 170px));
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+      }
+    }
   </style>
 </head>
 <body>
@@ -947,7 +984,7 @@
             </div>
             <div class="enjeu-approche">
               <span>MON APPROCHE</span>
-              <p>Cas d'usage concrets, expérimentation guidée et adoption&nbsp;responsable.</p>
+              <p>Cas d'usage concrets, expérimentation guidée et&nbsp;adoption<br class="br-desk"> responsable.</p>
             </div>
           </article>
         </div>
@@ -961,7 +998,7 @@
           <h2><span class="h2-line">Une approche globale.</span> <span class="h2-line">Un accompagnement sur mesure.</span></h2>
         </div>
         <p>
-          <span class="underlined">Coaching, Consulting, Mentoring, Training</span><br>Je mobilise les méthodes les plus adaptées à votre situation pour transformer la réflexion en action et faire émerger des résultats concrets.
+          <span class="underlined">Coaching, Consulting, Mentoring, Training</span><span class="approche-text">Je mobilise les méthodes les plus adaptées à votre situation pour transformer la réflexion en action et faire émerger des résultats concrets.</span>
         </p>
       </div>
     </section>
@@ -1023,6 +1060,21 @@
           window.scrollTo({ top: y, behavior: 'smooth' });
         });
       }
+
+      // Mesure l'en-tête et le pied de page pour des ancres précises
+      function setMetrics() {
+        var h = document.querySelector('header');
+        var f = document.querySelector('footer');
+        var root = document.documentElement;
+        if (h) {
+          root.style.setProperty('--hdr', h.offsetHeight + 'px');
+          root.style.scrollPaddingTop = h.offsetHeight + 'px';
+        }
+        if (f) root.style.setProperty('--ftr', f.offsetHeight + 'px');
+      }
+      setMetrics();
+      window.addEventListener('resize', setMetrics);
+      window.addEventListener('load', setMetrics);
 
       // Ferme avec Échap
       document.addEventListener('keydown', function (e) {
