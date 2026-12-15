@@ -678,7 +678,7 @@
       .enjeu-approche p { font-size: 13.5px; }
 
       .approche-banner h2 { font-size: 31px; }
-      .approche-banner p { font-size: 18px; margin-top: 39px; }
+      .approche-banner p { font-size: 16.5px; margin-top: 28px; }
 
       .cta-section h3 { font-size: 36px; }
       .cta-section p { font-size: 18px; }
@@ -761,13 +761,14 @@
     .br-desk { display: none; }
     .approche-banner p .underlined,
     .approche-banner p .approche-text { display: block; }
+    @media (max-width: 900px) {
+      .approche-banner p .underlined { white-space: nowrap; font-size: clamp(12px, 4vw, 17px); }
+    }
 
-    .s-d { display: none; }
+    .s-m { display: none; }
 
     @media (min-width: 901px) {
       .br-desk { display: inline; }
-      .s-m { display: none; }
-      .s-d { display: inline; }
 
       /* Section 04 : version centrée, titre avec barres verticales */
       .approche-banner p .underlined { white-space: nowrap; }
