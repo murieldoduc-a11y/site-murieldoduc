@@ -24,7 +24,7 @@
     }
 
     *, *::before, *::after { box-sizing: border-box; }
-    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+    html { scroll-behavior: smooth; scroll-padding-top: 90px; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 
     body {
       margin: 0;
@@ -688,7 +688,6 @@
       .cta-section p { font-size: 18px; }
       .cta-note { font-size: 14.5px; }
 
-      footer { font-size: 14.5px; }
       .footer-thanks { font-size: 22px; }
     }
 
@@ -732,6 +731,35 @@
     @media (min-width: 901px) {
       .footer-sep-2 { display: none; }
       .footer-last { display: block; margin-top: 6px; }
+    }
+
+    .nw { white-space: nowrap; }
+
+    /* Pied de page : même taille de texte partout (hors « Merci de votre visite ») */
+    footer .container,
+    footer .footer-part,
+    footer .footer-sep,
+    footer .linkedin-line,
+    footer .sep-mob { font-size: 14px; }
+
+    /* Pied de page (ordinateur) : marges latérales régulières, lignes équilibrées et centrées */
+    @media (min-width: 901px) {
+      footer .container,
+      footer .footer-part,
+      footer .footer-sep,
+      footer .linkedin-line,
+      footer .sep-mob { font-size: 14.5px; }
+      footer .container { padding-left: 48px; padding-right: 48px; text-wrap: balance; }
+      footer .footer-part { text-wrap: balance; }
+    }
+
+    /* Pied de page sur ordinateur étroit : même découpage que sur mobile, sans point en bout de ligne */
+    @media (min-width: 901px) and (max-width: 1199px) {
+      footer .footer-sep { display: none; }
+      footer .footer-part { display: block; }
+      footer .footer-part + .footer-sep + .footer-part { margin-top: 6px; }
+      footer .sep-mob { display: none; }
+      footer .linkedin-line { display: block; }
     }
   </style>
 </head>
@@ -919,7 +947,7 @@
             </div>
             <div class="enjeu-approche">
               <span>MON APPROCHE</span>
-              <p>Cas d'usage concrets, expérimentation guidée et adoption responsable.</p>
+              <p>Cas d'usage concrets, expérimentation guidée et adoption&nbsp;responsable.</p>
             </div>
           </article>
         </div>
@@ -953,7 +981,7 @@
 
   <footer>
     <div class="container">
-      <span class="footer-part">Muriel Doduc - THE HUMAN GROWTH STRATEGIST</span><span class="footer-sep"> · </span><span class="footer-part">+33 (0)6 31 54 14 01 · muriel.doduc@gmail.com<span class="sep-mob"> · </span><span class="linkedin-line">linkedin.com/in/murieldoduc</span></span><span class="footer-sep footer-sep-2"> · </span><span class="footer-part footer-last">Coaching | Consulting | Mentoring | Training</span>
+      <span class="footer-part"><span class="nw">Muriel Doduc - THE HUMAN GROWTH STRATEGIST</span></span><span class="footer-sep"> · </span><span class="footer-part"><span class="nw">+33 (0)6 31 54 14 01</span> · <span class="nw">muriel.doduc@gmail.com</span><span class="sep-mob"> · </span><span class="linkedin-line nw">linkedin.com/in/murieldoduc</span></span><span class="footer-sep footer-sep-2"> · </span><span class="footer-part footer-last">Coaching | Consulting | Mentoring | Training</span>
       <div class="footer-thanks">Merci de votre visite</div>
     </div>
   </footer>
