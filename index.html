@@ -641,10 +641,6 @@
 
     .approche-banner { text-align: center; }
 
-    @media (min-width: 901px) {
-      .approche-banner-grid { grid-template-columns: 0.8fr 1.2fr; }
-    }
-
 
     .hero-contact-lines { overflow-wrap: anywhere; }
 
@@ -773,24 +769,8 @@
       .s-m { display: none; }
       .s-d { display: inline; }
 
-      /* Section 04 : tout le texte à la même taille ; le texte ne dépasse pas la largeur de « Coaching | … | Training » */
-      .approche-banner p {
-        width: fit-content;
-        max-width: 100%;
-        margin-left: auto;
-        margin-right: auto;
-      }
-      .approche-banner p .underlined {
-        white-space: nowrap;
-        font-size: inherit;
-        letter-spacing: inherit;
-        margin-bottom: 12px;
-      }
-      .approche-banner p .approche-text {
-        width: 0;
-        min-width: 100%;
-        text-align: left;
-      }
+      /* Section 04 : version centrée, titre avec barres verticales */
+      .approche-banner p .underlined { white-space: nowrap; }
     }
 
     /* Section Contact (ordinateur) : elle remplit l'écran sous l'en-tête, sans voir la bande bleue au-dessus */
@@ -1003,7 +983,7 @@
           <h2><span class="h2-line">Une approche globale.</span> <span class="h2-line">Un accompagnement sur mesure.</span></h2>
         </div>
         <p>
-          <span class="underlined">Coaching<span class="s-m">,</span><span class="s-d"> |</span> Consulting<span class="s-m">,</span><span class="s-d"> |</span> Mentoring<span class="s-m">,</span><span class="s-d"> |</span> Training</span><span class="approche-text">Je mobilise les méthodes les plus adaptées à votre situation pour transformer la réflexion en action et faire émerger des résultats concrets.</span>
+          <span class="underlined">Coaching<span class="s-m">,</span><span class="s-d"> |</span> Consulting<span class="s-m">,</span><span class="s-d"> |</span> Mentoring<span class="s-m">,</span><span class="s-d"> |</span> Training</span><span class="approche-text">Je mobilise les méthodes les plus adaptées à votre situation pour transformer la réflexion en action<br class="br-desk"> et faire émerger des résultats concrets.</span>
         </p>
       </div>
     </section>
