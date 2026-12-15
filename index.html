@@ -766,20 +766,32 @@
     .approche-banner p .underlined,
     .approche-banner p .approche-text { display: block; }
 
+    .s-d { display: none; }
+
     @media (min-width: 901px) {
       .br-desk { display: inline; }
+      .s-m { display: none; }
+      .s-d { display: inline; }
 
-      /* Section 04 : le texte épouse la largeur de « Coaching, … Training » (bords gauche et droit alignés) */
-      .approche-banner p { max-width: 680px; margin-left: auto; margin-right: auto; }
+      /* Section 04 : tout le texte à la même taille ; le bloc a la largeur de « Coaching | … | Training » */
+      .approche-banner p {
+        width: fit-content;
+        max-width: 100%;
+        margin-left: auto;
+        margin-right: auto;
+      }
       .approche-banner p .underlined {
         white-space: nowrap;
-        font-size: clamp(14px, 1.8vw, 26px);
-        letter-spacing: 0.05em;
-        text-align: justify;
-        text-align-last: justify;
-        margin-bottom: 14px;
+        font-size: inherit;
+        letter-spacing: inherit;
+        margin-bottom: 12px;
       }
-      .approche-banner p .approche-text { text-align: justify; }
+      .approche-banner p .approche-text {
+        width: 0;
+        min-width: 100%;
+        text-align: justify;
+        hyphens: manual;
+      }
     }
 
     @supports (text-wrap: balance) {
@@ -998,7 +1010,7 @@
           <h2><span class="h2-line">Une approche globale.</span> <span class="h2-line">Un accompagnement sur mesure.</span></h2>
         </div>
         <p>
-          <span class="underlined">Coaching, Consulting, Mentoring, Training</span><span class="approche-text">Je mobilise les méthodes les plus adaptées à votre situation pour transformer la réflexion en action et faire émerger des résultats concrets.</span>
+          <span class="underlined">Coaching<span class="s-m">,</span><span class="s-d"> |</span> Consulting<span class="s-m">,</span><span class="s-d"> |</span> Mentoring<span class="s-m">,</span><span class="s-d"> |</span> Training</span><span class="approche-text">Je mobilise les méthodes les plus adaptées à votre situation pour transformer la réflexion en action et faire émerger des résultats concrets.</span>
         </p>
       </div>
     </section>
